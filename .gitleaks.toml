@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Synthetic Tuya protocol test vector (dummy key 0123456789abcdef), not a real credential"
+paths = ['''app/src/test/resources/tuya_vector\.json''']

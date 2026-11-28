@@ -1,0 +1,19 @@
+# Copy to local.properties (git-ignored) and fill in. Nothing here is ever committed.
+# Everything except sdk.dir is optional: leave a line out and that feature just stays off.
+
+# Path to your Android SDK (Android Studio creates this file for you with the right value)
+sdk.dir=/path/to/Android/sdk
+
+# --- Smart light (Tuya / Smart Life bulbs, controlled over your Wi-Fi, no cloud) ---
+tuya.devId=YOUR_BULB_DEVICE_ID
+tuya.localKey=YOUR_BULB_LOCAL_KEY
+
+# --- Spotify (free "Client ID" from developer.spotify.com; no secret is needed) ---
+# Add http://127.0.0.1:8765/callback as a Redirect URI on that Spotify app.
+spotify.clientId=YOUR_SPOTIFY_CLIENT_ID
+
+# --- Mac helper (live game FPS) ---
+# Usually leave these out: the phone finds the Mac by itself on your Wi-Fi.
+# Set them only if auto-discovery doesn't work (for example over a VPN).
+#collector.host=YOUR_MAC_IP_OR_HOSTNAME
+#collector.port=8765

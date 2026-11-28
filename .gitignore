@@ -1,0 +1,30 @@
+# Secrets and personal config
+local.properties
+.env
+.env.*
+!.env.example
+!local.properties.example
+*.keystore
+*.jks
+*.pem
+*.key
+secrets/
+Resources/Local.xcconfig
+
+# Build output / caches
+.gradle/
+build/
+.kotlin/
+.tools/
+collector/.build/
+*.apk
+*.aab
+captures/
+
+# Editor / OS / agent scratch
+.DS_Store
+.idea/
+*.iml
+.superpowers/
+.claude/
+*.log
