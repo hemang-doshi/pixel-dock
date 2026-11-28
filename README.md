@@ -5,7 +5,7 @@
 **Turn an old Android phone into a tiny desk companion: music, lights, live game FPS, a focus timer and clocks.**
 
 ![License: MIT](https://img.shields.io/github/license/hemang-doshi/pixel-dock?color=blue)
-![Platform](https://img.shields.io/badge/platform-Android%20%2B%20macOS-3ddc84)
+![Platform](https://img.shields.io/badge/platform-Android%20%2B%20macOS%20%7C%20Windows-3ddc84)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white)
 ![Swift](https://img.shields.io/badge/Swift-collector-F05138?logo=swift&logoColor=white)
 ![Last commit](https://img.shields.io/github/last-commit/hemang-doshi/pixel-dock)
@@ -46,56 +46,92 @@ An old phone sits in a stand on your desk and becomes a little "cyberdeck". Swip
 ## What you need
 
 - 📱 **An old Android phone** (Android 8 or newer). It stays on your desk, so a cracked screen is fine.
-- 💻 **A Mac** (Apple Silicon or Intel). The Mac builds the app and sends game stats. Linux/Windows can build the Android app; the game-stats helper is Mac only.
+- 💻 **A Mac or a Windows PC** to install the app on the phone.
 - 🔌 **A USB cable** that carries data (some cheap cables only charge).
 - *Optional:* a Spotify account (Premium is needed to control playback), a Tuya / Smart Life smart bulb.
 
 Every extra is optional. Skip a feature and that page simply stays quiet.
 
+**Mac or Windows? What works where**
+
+| | Mac | Windows |
+|---|:--:|:--:|
+| Clock, Pomodoro, night mode | ✅ | ✅ |
+| Spotify controls | ✅ | ✅ |
+| Smart light | ✅ | ✅ |
+| Live game FPS (needs a small helper program on the computer) | ✅ | ❌ not yet |
+
+The live-FPS helper is written for macOS today. A Windows version is a known gap; [`docs/WINDOWS-COLLECTOR.md`](docs/WINDOWS-COLLECTOR.md) explains why and how to build one (your AI agent can do it). The Windows install path below is written but **not yet tested on a real Windows PC**, so tell us if a step breaks.
+
 ## Set it up with your AI agent (easiest)
 
-Open [Claude Code](https://claude.com/claude-code) (or any AI coding agent) in an empty folder and paste this:
+Open [Claude Code](https://claude.com/claude-code) (or any AI coding agent) in an empty folder and paste the prompt for your computer.
 
+**On a Mac:**
 ```text
-Set up Pixel Dock for me. Repo: https://github.com/hemang-doshi/pixel-dock
-Clone it, read AGENTS.md, and follow it exactly: check my tools, check my Android phone is connected over USB
-(tell me how to turn on USB debugging if it isn't), build and install the app, and run scripts/setup.sh.
+Set up Pixel Dock for me on my Mac. Repo: https://github.com/hemang-doshi/pixel-dock
+Clone it, read AGENTS.md, and follow the macOS path exactly: check my tools, check my Android phone is connected
+over USB (tell me how to turn on USB debugging if it isn't), build and install the app, and run scripts/setup.sh.
 I'm not technical: explain each step in plain words and run the verify check after every step.
 Ask me for my own Spotify / smart-bulb keys only when needed, put them only in local.properties,
 and never commit or print them. At the end, take a screenshot of the phone and show me.
 ```
 
-Prefer to read along? There's a step-by-step [PDF guide](docs/Pixel-Dock-Setup-Guide.pdf) with pictures. The agent will check your tools, ask you to switch on USB debugging, build the app, put it on the phone and open it.
+**On Windows:**
+```text
+Set up Pixel Dock for me on my Windows PC. Repo: https://github.com/hemang-doshi/pixel-dock
+Clone it, read AGENTS.md, and follow the Windows path exactly: install what's missing with winget (JDK 17, Android
+Platform Tools, Android SDK), check my Android phone is connected over USB (tell me how to turn on USB debugging if
+it isn't), build and install the app, and run scripts\setup.ps1. The live game FPS helper is Mac-only today:
+skip it, and don't claim it works. Afterwards, offer to port it to Windows using docs/WINDOWS-COLLECTOR.md.
+I'm not technical: explain each step in plain words and run the verify check after every step.
+Ask me for my own Spotify / smart-bulb keys only when needed, put them only in local.properties,
+and never commit or print them. At the end, take a screenshot of the phone and show me.
+```
+
+Prefer to read along? There's a step-by-step [PDF guide](docs/Pixel-Dock-Setup-Guide.pdf) with pictures and both Mac and Windows steps.
 
 ## Manual setup
 
-**Shortcut:** after step 3, `scripts/setup.sh` does steps 4 and 5 for you with guided prompts (it also works as a checker: `scripts/setup.sh --check`). Full illustrated guide: [PDF](docs/Pixel-Dock-Setup-Guide.pdf).
+**Steps 2 and 3 are the same on both computers.** Do those first, then follow your own column.
 
-1. **Install the tools** (once):
-   ```bash
-   brew install openjdk@17
-   brew install --cask android-platform-tools android-commandlinetools
-   sdkmanager "platforms;android-35" "build-tools;35.0.0"
-   ```
-2. **Turn on USB debugging** on the phone: *Settings → About phone → tap **Build number** 7 times*, then *Settings → System → Developer options → **USB debugging** → on*.
-3. **Plug the phone in** and tap **Allow** on the "Allow USB debugging?" popup. Check with `adb devices`: you should see your phone listed as `device`.
-4. **Get the code and your settings file**:
-   ```bash
-   git clone https://github.com/hemang-doshi/pixel-dock.git
-   cd pixel-dock
-   cp local.properties.example local.properties
-   ```
-   Open `local.properties` and set `sdk.dir` (usually `~/Library/Android/sdk`). The other lines are optional, see [Customise](#customise).
-5. **Build, install, launch:**
-   ```bash
-   scripts/build-install.sh
-   ```
-   Put the phone on its side in a stand and it becomes the dock.
-6. **Live game FPS (optional, Mac):**
-   ```bash
-   cd collector && ./install-agent.sh
-   ```
-   This starts a tiny helper at login. The phone finds your Mac on the same Wi-Fi by itself.
+**Step 2. Turn on USB debugging** on the phone: *Settings → About phone → tap **Build number** 7 times*, then *Settings → System → Developer options → **USB debugging** → on*.
+
+**Step 3. Plug the phone in** and tap **Allow** on the "Allow USB debugging?" popup.
+
+### 🍎 On a Mac
+```bash
+# 1. tools (once)
+brew install openjdk@17
+brew install --cask android-platform-tools android-commandlinetools
+sdkmanager --sdk_root="$HOME/Library/Android/sdk" "platforms;android-35" "build-tools;35.0.0"
+adb devices            # your phone should say "device"
+
+# 4. code + guided setup (asks for optional keys, builds, installs, launches)
+git clone https://github.com/hemang-doshi/pixel-dock.git
+cd pixel-dock
+scripts/setup.sh
+
+# 6. optional: live game FPS helper (starts at login)
+cd collector && ./install-agent.sh
+```
+
+### 🪟 On Windows (PowerShell)
+```powershell
+# 1. tools (once). Open a NEW PowerShell window afterwards.
+winget install Microsoft.OpenJDK.17
+winget install Google.PlatformTools
+winget install Google.AndroidStudio      # open it once so it installs the Android SDK
+adb devices            # your phone should say "device"
+
+# 4. code + guided setup (asks for optional keys, builds, installs, launches)
+git clone https://github.com/hemang-doshi/pixel-dock.git
+cd pixel-dock
+powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
+```
+If `adb devices` is empty on Windows, install your phone maker's USB driver (or Google's USB driver) and try another cable/port. Live game FPS isn't available on Windows yet (see above).
+
+Put the phone on its side in a stand and it becomes the dock. Prefer doing it by hand? `scripts/setup.sh --check` / `scripts\setup.ps1 -Check` only test your tools and phone, and `local.properties.example` shows every setting.
 
 ## Customise
 
@@ -119,7 +155,7 @@ Want to change how it looks or add a game? See [`docs/ARCHITECTURE.md`](docs/ARC
 
 **Light page says the key looks wrong.** The bulb's local key changes if you re-pair it. Fetch it again.
 
-**The Gaming page says "Mac is quiet".** Start the collector on the Mac (`collector/install-agent.sh`) and launch a supported game. Phone and Mac must be on the same Wi-Fi. FPS comes from the Metal HUD, so it supports Mac games that run with it; Forza Horizon 3, EA FC and Far Cry 5 are built in, and adding another is a few lines.
+**The Gaming page says "Mac is quiet".** (On Windows this is expected: live FPS is Mac-only for now.) Start the collector on the Mac (`collector/install-agent.sh`) and launch a supported game. Phone and Mac must be on the same Wi-Fi. FPS comes from the Metal HUD, so it supports Mac games that run with it; Forza Horizon 3, EA FC and Far Cry 5 are built in, and adding another is a few lines.
 
 **Does it need the internet or any account?** Clock and Focus work fully offline. Music needs Spotify; Light talks to your bulb locally, no cloud.
 
