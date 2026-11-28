@@ -57,16 +57,19 @@ Every extra is optional. Skip a feature and that page simply stays quiet.
 Open [Claude Code](https://claude.com/claude-code) (or any AI coding agent) in an empty folder and paste this:
 
 ```text
-Set up Pixel Dock for me: https://github.com/hemang-doshi/pixel-dock
-Clone it, read README.md and AGENTS.md, and install it on my Android phone over USB.
-I'm not technical, so check what I'm missing, install it, and walk me through each step in plain words.
-Ask me for my own keys (Spotify, smart bulb) only when you need them, keep them in local.properties and never commit them.
-When it's installed, take a screenshot of the phone and show me.
+Set up Pixel Dock for me. Repo: https://github.com/hemang-doshi/pixel-dock
+Clone it, read AGENTS.md, and follow it exactly: check my tools, check my Android phone is connected over USB
+(tell me how to turn on USB debugging if it isn't), build and install the app, and run scripts/setup.sh.
+I'm not technical: explain each step in plain words and run the verify check after every step.
+Ask me for my own Spotify / smart-bulb keys only when needed, put them only in local.properties,
+and never commit or print them. At the end, take a screenshot of the phone and show me.
 ```
 
-It will check your tools, ask you to switch on USB debugging, build the app, put it on the phone and open it.
+Prefer to read along? There's a step-by-step [PDF guide](docs/Pixel-Dock-Setup-Guide.pdf) with pictures. The agent will check your tools, ask you to switch on USB debugging, build the app, put it on the phone and open it.
 
 ## Manual setup
+
+**Shortcut:** after step 3, `scripts/setup.sh` does steps 4 and 5 for you with guided prompts (it also works as a checker: `scripts/setup.sh --check`). Full illustrated guide: [PDF](docs/Pixel-Dock-Setup-Guide.pdf).
 
 1. **Install the tools** (once):
    ```bash
